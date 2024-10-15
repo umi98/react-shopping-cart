@@ -69,27 +69,29 @@ const Goods = () => {
   return (
     <>
       <Navbar />
-      <div>
+      <div className="container mx-auto p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         { goodsList.map((item) => (
-          <div key={item.id}>
-            <div>Product name : { item.name }</div>
-            <div>Product price : { item.price }</div>
-            <div>
-              <form onSubmit={(e) => handleSubmit(e, item)}>
-                <div>
-                  <input
-                    type="number"
-                    name="qty"
-                    min="1"
-                    value={ quantity[item.id] }
-                    onChange={(e) => quantityChange(item.id, parseInt(e.target.value))}
-                  />
-                </div>
-                <button type="submit">Buy</button>
-              </form>
-            </div>
+        <div key={item.id} className="mx-w-sm rounded overflow-hidden shadow-lg bg-white">
+          <div className="p-4">
+            <h2 className="text-xl font-semibold mb-2">{ item.name }</h2>
+            <p className="text-gray-500 text-base mb-4">IDR { item.price }</p>
+            <form onSubmit={(e) => handleSubmit(e, item)}>
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                <input
+                  type="number"
+                  name="qty"
+                  min="1"
+                  value={ quantity[item.id] }
+                  onChange={(e) => quantityChange(item.id, parseInt(e.target.value))}
+                  className="border border-gray-300 rounded px-2 py-1 w-16"
+                />
+              </div>
+                <button type="submit" className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors duration-200">Add to Cart</button>
+            </form>
           </div>
-        )) }
+        </div>
+      )) }
       </div>
     </>
   )
