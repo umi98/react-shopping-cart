@@ -8,10 +8,14 @@ const CheckOut = () => {
   return (
     <>
       <Navbar />
-      <h3>Successfully checkout</h3>
-      <p>Total</p>
-      <p>{ totalPrice }</p>
-      <p>Please pay at the cashier</p>
+      <div className="container mx-auto p-6">
+        <div className="bg-white rounded-lg shadow-sm p-6 text-center">
+          <h3 className="text-2xl font-bold mb-4">Successfully checkout</h3>
+          <p className="text-gray-600 mb-2">Total</p>
+          <p className="text-2xl font-semibold text-blue-500 mb-4">IDR { totalPrice }</p>
+          <p className="text-gray-600 mb-4">Please pay at the cashier</p>
+        </div>
+      </div>
     </>
   )
 }
